@@ -27,7 +27,7 @@ const TEXT = {
   zipping: 'Downloading',
   notReplay: 'This doesn’t look like a Replay recording. Choose “In-game recording” and try again.',
   notLive: 'This doesn’t look like an in-game recording. Choose “Replay” and try again.',
-  noName: 'We couldn’t find your name in the killfeed. A clearer recording resolution or quality is required.',
+  noName: 'We couldn’t find your name in the killfeed. Set the killfeed / HUD opacity to full (100%) in the game settings, record again, and try that recording. A clearer resolution or quality also helps.',
   badCodec: 'This browser can’t read this video’s format. Try a different browser.',
   failed: 'This video couldn’t be read. Check that it’s an MP4 match recording and try again.',
   noTimes: 'None found',
@@ -68,8 +68,9 @@ function browserSupportsScanning() {
 
 function errorMessage(message = '') {
   if (/kill counter/.test(message)) return TEXT.notReplay;
-  if (/killfeed/.test(message)) return TEXT.notLive;
+  // "name never shows in the killfeed" also contains "killfeed": check it first.
   if (/name never shows/.test(message)) return TEXT.noName;
+  if (/killfeed/.test(message)) return TEXT.notLive;
   if (/decode the video codec/.test(message)) return TEXT.badCodec;
   if (/safety limit|invalid or incomplete video metadata|selected file is empty|valid video file|exceeds ClipFinder|candidate clip|unsupported number of clips/.test(message)) return message;
   return TEXT.failed;

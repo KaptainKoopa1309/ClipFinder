@@ -20,7 +20,8 @@ Find every multi-kill streak in your COD Mobile Multiplayer recordings and downl
 - Clips keep the original video quality.
 - Clips are ordered by score. With several recordings you can also sort all clips by kills or length.
 - Each recording shows the kills and deaths it found. Compare them with your match scoreboard. Detection can occasionally miss or misread a kill.
-- "We couldn't find your name in the killfeed" usually means the recording is too short or too low quality.
+- Record with the killfeed / HUD opacity at full (100%). A faded killfeed can't be read.
+- "We couldn't find your name in the killfeed" usually means the killfeed opacity was below full, or the recording is too short or too low quality.
 - Large batches download as several ZIP files. If your browser asks to allow multiple downloads, click **Allow**.
 
 ## Run it locally
